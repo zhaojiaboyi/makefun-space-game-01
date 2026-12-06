@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driftward — chart the Meridian Reach</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Driftward: fly a survey ship through the Meridian Reach, scan worlds, and bank your findings at Port Meridian before the clock runs out"></canvas>
+
+<header id="topbar">
+  <div class="gauge">
+    <span class="label">FUEL</span>
+    <div class="bar"><div id="fuel-bar" class="fill"></div></div>
+    <span id="fuel-num" class="num">100</span>
+  </div>
+  <div class="gauge">
+    <span class="label">HULL</span>
+    <div class="bar"><div id="hull-bar" class="fill hull"></div></div>
+    <span id="hull-num" class="num">100</span>
+  </div>
+  <div class="stat"><span class="label">DATA</span><span id="data-num" class="num">0</span></div>
+  <div class="stat"><span class="label">CREDITS</span><span id="credits-num" class="num">40</span></div>
+  <div class="stat"><span class="label">CLOCK</span><span id="clock-num" class="num">6:00</span></div>
+  <div class="stat"><span class="label">DRIFT</span><span id="speed-num" class="num">0 m/s</span></div>
+</header>
+
+<aside id="log-panel">
+  <h2>DISCOVERY LOG</h2>
+  <ul id="log-list"></ul>
+</aside>
+
+<canvas id="minimap" width="176" height="176" aria-label="Minimap of the sector"></canvas>
+
+<div id="banner">
+  <div id="banner-title">DISCOVERY</div>
+  <div id="banner-sub"></div>
+</div>
+
+<div id="prompt"></div>
+<div id="controls-hint">W thrust · A/D turn · S brake · hold mouse to steer · F scan · E bank · R refuel · T repair · M chart</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

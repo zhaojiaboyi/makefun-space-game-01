@@ -1,0 +1,151 @@
+/* Driftward cockpit chrome: dark glass panels over deep space, amber and
+   ice-blue instruments, nothing that needs a font download. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #04070f;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #e8f4ff;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+#topbar {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  padding: 9px 20px;
+  background: rgba(8, 18, 32, 0.82);
+  border: 1px solid rgba(120, 190, 240, 0.35);
+  border-radius: 10px;
+  backdrop-filter: blur(3px);
+  white-space: nowrap;
+}
+
+.gauge, .stat { display: flex; align-items: center; gap: 8px; }
+.label { font-size: 11px; letter-spacing: 0.14em; color: #8fb3cc; font-weight: 600; }
+.num { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 2ch; }
+.num.warn { color: #ff6b6b; }
+
+.bar {
+  width: 130px;
+  height: 12px;
+  background: rgba(120, 190, 240, 0.15);
+  border: 1px solid rgba(120, 190, 240, 0.4);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.bar .fill { height: 100%; background: linear-gradient(90deg, #ff9a4d, #ffb454); transition: width 0.15s linear; }
+.bar .fill.hull { background: linear-gradient(90deg, #4dc9ff, #79d8ff); }
+.bar .fill.low { background: linear-gradient(90deg, #ff4d4d, #ff6b6b); }
+
+#log-panel {
+  position: fixed;
+  top: 76px;
+  right: 12px;
+  width: 330px;
+  padding: 10px 14px 6px;
+  background: rgba(8, 18, 32, 0.82);
+  border: 1px solid rgba(120, 190, 240, 0.35);
+  border-radius: 10px;
+  backdrop-filter: blur(3px);
+}
+#log-panel h2 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: #ffb454;
+}
+#log-list { list-style: none; margin: 0; padding: 0; }
+#log-list li {
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 4px 0;
+  border-top: 1px solid rgba(120, 190, 240, 0.14);
+  color: #cfe4f5;
+}
+#log-list li:first-child { border-top: none; }
+#log-list .log-time { color: #8fb3cc; font-variant-numeric: tabular-nums; margin-right: 4px; }
+#log-list li.find { color: #ffe2ae; }
+#log-list li.signal { color: #ffd76a; }
+#log-list li.bank { color: #bff5d6; }
+#log-list li.warn { color: #ffb3b3; }
+
+#minimap {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  border: 1px solid rgba(120, 190, 240, 0.35);
+  border-radius: 8px;
+  background: rgba(4, 10, 22, 0.9);
+}
+
+#banner {
+  position: fixed;
+  top: 18%;
+  left: 50%;
+  transform: translate(-50%, -8px);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+  max-width: 70vw;
+}
+#banner.show { opacity: 1; transform: translate(-50%, 0); }
+#banner-title {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  color: #ffb454;
+  text-shadow: 0 0 22px rgba(255, 180, 84, 0.55);
+}
+#banner-sub {
+  margin-top: 6px;
+  font-size: 15px;
+  color: #e8f4ff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+}
+
+#prompt {
+  position: fixed;
+  bottom: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 15px;
+  font-weight: 600;
+  color: #e8f4ff;
+  background: rgba(8, 18, 32, 0.78);
+  border: 1px solid rgba(120, 190, 240, 0.35);
+  border-radius: 8px;
+  padding: 7px 16px;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+#controls-hint {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: rgba(143, 179, 204, 0.85);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+body.shot #controls-hint { display: none; }
